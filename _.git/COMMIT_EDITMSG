@@ -1,0 +1,10 @@
+Redesign: Signal & Ink brand, case studies, working contact form, a11y, SEO, image optimisation
+
+- New brand system (tokens, Instrument Serif + Geist, EL monogram)
+- Hero, Work, Ventures, Craft, About, Contact rebuilt; mobile navigation added
+- Case-study routes with pre-rendered meta/OG, sitemap, robots
+- Contact form with validation and honest success/error states (FormSubmit, configurable)
+- Removed unverified metrics and unsupported project claims (see docs/)
+- Removed unused dependencies/UI files, Supabase scaffolding and tracked .env
+- Images converted to WebP (originals kept in source-assets/)
+- Removed stale bun.lockb; package-lock.json regenerated

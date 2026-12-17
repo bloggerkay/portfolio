@@ -1,0 +1,119 @@
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Brand system — "Signal & Ink"
+  Signal  = the cyan-blue carried over from the original site (hue 199).
+  Ink     = deep blue-black for dark mode, warm paper for light mode.
+  Ember   = a single warm accent, used only for status and small highlights.
+  See docs/BRAND.md for usage rules.
+*/
+@layer base {
+  :root {
+    --background: 42 28% 96%;
+    --foreground: 206 50% 8%;
+    --card: 42 40% 98.5%;
+    --card-foreground: 206 50% 8%;
+    --popover: 42 40% 98.5%;
+    --popover-foreground: 206 50% 8%;
+    --muted: 40 18% 91%;
+    --muted-foreground: 206 16% 33%;
+    --secondary: 40 18% 91%;
+    --secondary-foreground: 206 50% 8%;
+    --accent: 199 80% 90%;
+    --accent-foreground: 206 50% 8%;
+    --border: 40 14% 82%;
+    --input: 40 14% 78%;
+    --ring: 199 89% 38%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 206 70% 6%;
+    --signal-ink: 199 92% 28%;
+    --signal-soft: 199 80% 92%;
+    --ember: 38 96% 52%;
+    --ember-ink: 30 90% 32%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --radius: 0.5rem;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 206 44% 5%;
+    --foreground: 200 22% 93%;
+    --card: 206 36% 8%;
+    --card-foreground: 200 22% 93%;
+    --popover: 206 36% 8%;
+    --popover-foreground: 200 22% 93%;
+    --muted: 206 28% 11%;
+    --muted-foreground: 205 14% 66%;
+    --secondary: 206 28% 11%;
+    --secondary-foreground: 200 22% 93%;
+    --accent: 199 60% 16%;
+    --accent-foreground: 200 22% 93%;
+    --border: 206 26% 17%;
+    --input: 206 26% 22%;
+    --ring: 199 89% 56%;
+    --primary: 199 89% 52%;
+    --primary-foreground: 206 70% 6%;
+    --signal-ink: 197 92% 64%;
+    --signal-soft: 199 60% 14%;
+    --ember: 38 95% 60%;
+    --ember-ink: 38 95% 62%;
+    --destructive: 0 80% 66%;
+    --destructive-foreground: 206 70% 6%;
+    color-scheme: dark;
+  }
+
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: hsl(var(--primary) / .35); }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3 { @apply font-display font-normal; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .eyebrow { @apply font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground; }
+  .section-label { @apply eyebrow flex items-center gap-3; }
+  .section-label::after { content: ""; @apply h-px flex-1 bg-border; }
+  .display-xl { @apply font-display text-[clamp(2.9rem,8.2vw,6.6rem)] leading-[0.98]; }
+  .display-lg { @apply font-display text-[clamp(2.2rem,5vw,3.9rem)] leading-[1.02]; }
+  .display-md { @apply font-display text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.08]; }
+  .accent-italic { @apply italic text-signal-ink; }
+  .link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; }
+  .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / .13) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+  .ticks { position: relative; }
+  .ticks::before, .ticks::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: hsl(var(--primary)); pointer-events: none; }
+  .ticks::before { top: -1px; left: -1px; border-top: 1.5px solid; border-left: 1.5px solid; }
+  .ticks::after { bottom: -1px; right: -1px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+  .chip { @apply inline-flex items-center rounded-full border border-border px-2.5 py-0.5 font-mono text-[0.7rem] text-muted-foreground; }
+}
+
+/* Scroll reveal: only hidden when JS has confirmed it can reveal (class added in main.tsx). */
+html.js-reveal [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  html.js-reveal [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
